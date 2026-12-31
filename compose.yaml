@@ -14,6 +14,18 @@ services:
       test: ["CMD-SHELL", "pg_isready -h localhost -U shop"]
       interval: 5s
       retries: 10
+  catalog:
+    build:
+      context: .
+      args: { SERVICE: services/catalog-service }
+    profiles: [ app ]
+    ports: [ "8080:8080" ]
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/catalog
+      DB_USER: catalog
+      DB_PASSWORD: catalog
+    depends_on:
+      db: { condition: service_healthy }
 
 volumes:
   db-data:

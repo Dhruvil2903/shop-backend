@@ -1,0 +1,3 @@
+*
+!gateway/target/*.jar
+!services/*/target/*.jar
