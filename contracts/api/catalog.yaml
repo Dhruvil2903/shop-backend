@@ -48,7 +48,7 @@ components:
         content:
           type: array
           items: { $ref: "#/components/schemas/Product"}
-        Page:
+        page:
           type: object
           properties:
             number: { type: integer }
