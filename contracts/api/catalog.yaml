@@ -1,0 +1,61 @@
+openapi: 3.1.0
+info:
+    title: Catalog
+    version: "1"
+paths:
+  /api/v1/products:
+    get:
+      summary: One page of the product list
+      parameters:
+        - {name: category, in: query, schema: { type: string } }
+        - {name: page, in: query, schema: { type: integer, default: 0 } }
+        - {name: size, in: query, schema: { type: integer, default: 24, maximum: 100 } }
+      responses:
+        "200" :
+          description: The product of this page
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ProductPage" }
+  /api/v1/products/{id}:
+    get:
+      summary: One product
+      parameters:
+        - {name : id, in: path, required: true, schema: {type: integer} }
+      responses:
+        "200":
+          description: The product
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Product" }
+        "404":
+          description: There is no such product
+components:
+  schemas:
+    Product:
+      type: object
+      required: [id, name, price, category, imageUrl]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        price: { type: number }
+        oldPrice: { type: number }
+        category: { type: string, enum: [trail, road, hiking, gear] }
+        imageUrl: { type: string }
+    ProductPage:
+      type: object
+      required: [content, page]
+      properties:
+        content:
+          type: array
+          items: { $ref: "#/components/schemas/Product"}
+        page:
+          type: object
+          properties:
+            number: { type: integer }
+            size: {type: integer}
+            totalElements: {type: integer}
+            totalPages: {type: integer}
+
+
+
+  

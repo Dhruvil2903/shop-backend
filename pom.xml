@@ -19,7 +19,7 @@
   </properties>
 
   <modules>
-    <!-- one line per service, from step 6 on -->
+    <module>services/catalog-service</module>
   </modules>
 
   <dependencyManagement>
