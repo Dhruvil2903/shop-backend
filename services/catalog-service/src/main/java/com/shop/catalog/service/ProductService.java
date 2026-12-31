@@ -1,6 +1,6 @@
 package com.shop.catalog.service;
 
-import com.shop.catalog.dtos.ProductResponse;
+import com.shop.catalog.dto.ProductResponse;
 import com.shop.catalog.entity.Product;
 import com.shop.catalog.exception.ProductNotFoundException;
 import com.shop.catalog.repository.ProductRepository;

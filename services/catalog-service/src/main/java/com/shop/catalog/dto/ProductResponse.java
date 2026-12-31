@@ -1,4 +1,4 @@
-package com.shop.catalog.dtos;
+package com.shop.catalog.dto;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.shop.catalog.entity.Product;
